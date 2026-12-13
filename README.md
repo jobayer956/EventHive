@@ -75,3 +75,73 @@ src/
     └── booking/
 Each module contains its related route, controller, service, and
 interface files.
+
+6. Database Design
+EventHive uses three PostgreSQL tables.
+users
+- id, name, email, password, role
+- created_at, updated_at
+- Email is unique. Passwords are stored as hashes.
+events
+- id, title, description, category
+- date, location
+- total_seats, available_seats, price
+- organizer_id (references users.id)
+- created_at, updated_at
+bookings
+- id, event_id, attendee_id
+- tickets_booked, total_price, status
+- created_at, updated_at
+Database integrity is protected with primary keys, foreign keys, unique
+constraints, NOT NULL rules, and CHECK constraints for roles,
+prices, seat counts, ticket counts, and booking status. The updated_at
+value is refreshed when an event or booking is updated.
+7. Requirements
+Install the following before running the project:
+- Node.js 22.x or 24.x LTS
+- npm
+- Git
+- PostgreSQL database access (Neon can be used)
+8. Installation and Local Setup
+Clone the repository:
+git clone https://github.com/jobayer956/EventHive.git
+cd EventHive
+Install dependencies:
+npm install
+Create a .env file in the project root using the following example.
+Replace the placeholders with your own values.
+.env.example
+PORT=5000
+DATABASE_URL=postgresql://USER:PASSWORD@HOST:5432/DATABASE?sslmode=require
+JWT_SECRET=replace_with_a_long_random_secret
+JWT_EXPIRES_IN=7d
+  Variable           Description
+  PORT             Local server port, for example 5000
+DATABASE_URL     PostgreSQL connection string
+JWT_SECRET       Secret used to sign and verify JWTs
+JWT_EXPIRES_IN   Token lifetime, for example 7d
+
+Do not commit .env or real credentials. Commit .env.example with
+placeholder values only.
+9. Run the Application
+Development server:
+npm run dev
+Build:
+npm run build
+Start the built application:
+npm start
+The local API uses the port configured in PORT (commonly
+http://localhost:5000).
+10. Deployment
+The backend is deployed on Vercel and uses PostgreSQL hosted on Neon.
+
+Production base URL:
+https://backend-rho-roan-30.vercel.app
+Configure these environment variables in Vercel project settings for the
+required deployment environments:
+- DATABASE_URL
+- JWT_SECRET
+- JWT_EXPIRES_IN
+- PORT (if required by the application configuration)
+Redeploy after changing environment variables so the deployed
+application receives the updated values.
