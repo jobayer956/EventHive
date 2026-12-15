@@ -57,8 +57,7 @@ Example response:
 | PostgreSQL               | Relational database                     |
 | pg / pg.Pool             | Database queries and connection pooling |
 | bcrypt                   | Password hashing                        |
-| jsonwebtoken             | JWT generation and verification         |
-| Zod                      | Request validation                      |
+| jsonwebtoken             | JWT generation and verification         |                     |
 | tsup                     | Build and bundling                      |
 | Vercel                   | Backend deployment                      |
 | Neon                     | Hosted PostgreSQL                       |
